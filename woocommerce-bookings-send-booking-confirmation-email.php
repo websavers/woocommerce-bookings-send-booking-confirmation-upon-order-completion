@@ -36,7 +36,7 @@ add_action( 'woocommerce_order_status_completed', function( $order_id ){
         foreach ( $booking_ids as $booking_id ) {
             $booking = new WC_Booking( $booking_id );
             $product_id = $booking->get_product_id();
-            if ( !wc_booking_requires_confirmation( $product_id ) ) {
+            if ( !wc_booking_requires_confirmation( $product_id ) && in_array( $booking->get_status(), array( 'unpaid', 'pending-confirmation' ), true ) ) {
                 //WC()->mailer()->emails['WC_Email_Booking_Confirmed']->trigger( $booking_id );
                 $booking->update_status('confirmed'); //setting status to confirmed sends the confirmation email
             }
